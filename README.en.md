@@ -6,7 +6,7 @@
 
 ## What it is
 
-**An HTTP security-headers auditor**: it queries a URL and checks the presence of the 5 essential security headers — `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` — and returns a **0–100 score** proportional to the ones present. It is an educational web-hardening lab.
+**An HTTP security-headers auditor**: it queries a URL and checks the presence of the 5 essential security headers, `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and returns a **0–100 score** proportional to the ones present. It is an educational web-hardening lab.
 
 ## Status
 
@@ -14,8 +14,8 @@ An educational lab, working and tested (5 tests).
 
 ## Features
 
-- **Audit** (`auditor.py`): `SecurityHeadersAuditor` — fetches the URL (requests) and builds an `AuditReport` with `score (0-100)`, `present/total`, `missing` and a `HeaderResult` per header.
-- **Audited headers**: `SECURITY_HEADERS = (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, Referrer-Policy)`.
+- **Audit** (`auditor.py`): `SecurityHeadersAuditor`, fetches the URL (requests) and builds an `AuditReport` with `score (0-100)`, `present/total`, `missing` and a `HeaderResult` per header.
+- Audited headers: `SECURITY_HEADERS = (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, Referrer-Policy)`.
 - **Percentage** (`AuditReport.percentage`): present/total × 100.
 - **CLI** (`__main__.py`): `auditor-headers <url>` prints the report line by line.
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 auditor-headers-seguranca/
 ├── pyproject.toml · BRIEF.md
 ├── src/auditor_headers_seguranca/
@@ -73,7 +73,7 @@ PYTHONPATH=src python -m pytest tests/
 ## Technical decisions and trade-offs
 
 - **Simple proportional score** (present/total): easy to interpret; it does not weight each header's criticality.
-- **5 essential headers**: focused on the OWASP Secure Headers basics; it does not cover Expect-CT (obsolete) or cache headers.
+- 5 essential headers: focused on the OWASP Secure Headers basics; it does not cover Expect-CT (obsolete) or cache headers.
 
 ## Known limitations and roadmap
 
@@ -86,4 +86,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
